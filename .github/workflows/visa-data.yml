@@ -4,6 +4,12 @@ name: Visa data
 # linked from https://www.dol.gov/agencies/eta/foreign-labor/performance) and publishes it next to the job index
 # (https://index.weavenly.app/v1/visa/manifest.json and visa/h1b.v1.<sha>.json.gz). It runs on the 3rd of each
 # month; when the published data already comes from the newest files it stops after reading the page.
+#
+# It also stops (and the run turns red) when the new data covers less than the published data: its LCA period starts
+# later or it has under 70% of the employers (the FY2026 Q4 file held only July to September and 2,000 employer pages
+# went 404). Look at the file, then run it by hand with allow_shrink, or leave the published data as it is. To put an
+# earlier published file back (visa/h1b.v1.<12 hex>.json.gz, listed in the bucket under visa/), run it by hand with
+# restore: it writes that file's manifest and builds nothing.
 
 on:
   schedule:
@@ -14,6 +20,14 @@ on:
         description: 'Rebuild and publish even if the published data comes from the newest files'
         type: boolean
         default: false
+      allow_shrink:
+        description: 'Publish even if the new data covers less than the published data (look at the file first)'
+        type: boolean
+        default: false
+      restore:
+        description: 'Put an earlier published file back instead of building, e.g. visa/h1b.v1.8c634a305b42.json.gz'
+        type: string
+        default: ''
 
 concurrency:
   group: visa-data
@@ -50,4 +64,10 @@ jobs:
           R2_BUCKET: ${{ secrets.INDEX_R2_BUCKET }}
           # the LCA file has about 700 000 rows; the builder keeps one entry per employer, occupation and state
           NODE_OPTIONS: --max-old-space-size=6144
-        run: npm --workspace backend run visa:build -- --fetch --publish ${{ inputs.force == true && '--force' || '' }}
+          RESTORE: ${{ inputs.restore }}
+        run: |
+          if [ -n "$RESTORE" ]; then
+            npm --workspace backend run visa:build -- --publish --restore "$RESTORE"
+          else
+            npm --workspace backend run visa:build -- --fetch --publish ${{ inputs.force == true && '--force' || '' }} ${{ inputs.allow_shrink == true && '--allow-shrink' || '' }}
+          fi
