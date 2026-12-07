@@ -6,8 +6,9 @@ name: Visa data
 # month; when the published data already comes from the newest files it stops after reading the page.
 #
 # It also stops (and the run turns red) when the new data covers less than the published data: its LCA period starts
-# later or it has under 70% of the employers (the FY2026 Q4 file held only July to September and 2,000 employer pages
-# went 404). Look at the file, then run it by hand with allow_shrink, or leave the published data as it is. To put an
+# later, its LCA period ends earlier, or it has under 90% of the employers (the FY2026 Q4 file held only July to
+# September and 2,000 employer pages went 404). A new fiscal year starts later, so its first file always needs
+# allow_shrink. Look at the file, then run it by hand with allow_shrink, or leave the published data as it is. To put an
 # earlier published file back (visa/h1b.v1.<12 hex>.json.gz, listed in the bucket under visa/), run it by hand with
 # restore: it writes that file's manifest and builds nothing.
 

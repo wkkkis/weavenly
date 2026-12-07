@@ -108,7 +108,7 @@ it). The site's tokens are in [`../frontend/README.md`](../frontend/README.md), 
 - **Extension** — 1.0.16 (`extension/manifest.json`), public in the Chrome Web Store since 2026-10-19 (the store's own page says which version is live).
 - **Job index** — built and published every 4 hours to `index.weavenly.app`.
 - **H-1B data** — checked monthly, published to `index.weavenly.app/v1/visa/` when the Department of Labor
-  has newer files.
+  has newer files that cover at least as much as the published data.
 - **Hiring report** — every Monday, the jobs the index first saw in the week before, published to
   `index.weavenly.app/v1/report/` with ready LinkedIn and Threads posts, and shown at `weavenly.app/hiring-report`.
 - **Sign-in API** — exists in `backend/`; nothing in the app needs an account.
