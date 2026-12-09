@@ -104,7 +104,7 @@ it). The site's tokens are in [`../frontend/README.md`](../frontend/README.md), 
 
 ## Status
 
-- **Desktop app** — v0.3.27, downloadable from weavenly.app (macOS 13+ on Apple silicon and Intel, signed
+- **Desktop app** — v0.3.28, downloadable from weavenly.app (macOS 13+ on Apple silicon and Intel, signed
   and notarized; Windows and Linux unsigned), with in-app updates. See `launch-docs/release-checklist.md`.
 - **Extension** — 1.0.17 (`extension/manifest.json`), public in the Chrome Web Store since 2026-10-19 (the store's own page says which version is live).
 - **Job index** — built and published every 4 hours to `index.weavenly.app`.
