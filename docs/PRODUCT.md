@@ -40,7 +40,8 @@ calls, never pay a margin on tokens and never see your data. It's **free**, lice
 - **Fill** — the browser extension fills application forms on any site (24 site adapters plus a generic
   engine), field by field where you can see it: the page glides to each field, which glows with a check. On a
   job's page without a form it offers only to create a résumé for that job, shows the match and marks in the
-  job's text the terms your résumé has and lacks; on a sign-in step before an application it only asks you to
+  job's text the terms your résumé has and lacks; on a job none of your roles fits it shows no panel unless you
+  click its icon; on a sign-in step before an application it only asks you to
   sign in; on Workday's "Start Your Application" it suggests Apply Manually, and once you fill the first
   step, each step you reach with Save and Continue fills itself; on a form for a different job it asks which résumé to attach (the original or the best ready one). The AI answers the
   form's questions from your résumé, except a short legal list (consents, date of birth and ID numbers,
