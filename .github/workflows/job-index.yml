@@ -3,7 +3,8 @@ name: Job index
 # Builds the public job index every 4 hours and publishes it to R2 (served at https://index.weavenly.app/v1/).
 # The first run on a Monday (UTC) is the weekly one: it also looks for new boards and checks cold and dead boards.
 # A run takes about 28 minutes; GitHub often starts a scheduled run hours late, and the next one follows it
-# (one at a time, never cancelled).
+# (one at a time, never cancelled). After publishing, it syncs the jobs API's D1 database with the new index
+# (backend api:sync; skipped until the API_D1_TOKEN and API_D1_DATABASE_ID secrets exist).
 
 on:
   schedule:
@@ -57,3 +58,13 @@ jobs:
         # dead ones (isWeeklyRun in the builder decides by the published index's date, so a late start still
         # counts and the next Monday run is an ordinary one).
         run: npm --workspace backend run index:build -- --publish ${{ inputs.weekly == true && '--weekly' || '--auto-weekly' }}
+
+      - name: Sync the jobs API's database
+        env:
+          # the account is the index bucket's; the token needs D1 edit (backend/api/README.md)
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.API_D1_TOKEN }}
+          API_D1_DATABASE_ID: ${{ secrets.API_D1_DATABASE_ID }}
+          INDEX_URL: https://index.weavenly.app/v1
+          NODE_OPTIONS: --max-old-space-size=6144
+        run: npm --workspace backend run api:sync
