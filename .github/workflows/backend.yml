@@ -1,9 +1,10 @@
 name: Backend (Discovery)
 
-# Type-check and unit-test the backend (the job index builder and the sign-in API) on PRs and pushes
-# that touch backend/. The index itself is built by job-index.yml; the sign-in API has no deployment
-# here. The trigger lists both 'backend' (a submodule bump changes exactly that path) and
-# 'backend/**'. backend/ has no lockfile of its own, so install happens at the root.
+# Type-check and unit-test the backend (the job index builder, api:sync and the sign-in API) and its jobs
+# API Worker (backend/api) on PRs and pushes that touch backend/. The index itself is built by
+# job-index.yml; neither the sign-in API nor the Worker is deployed from here. The trigger lists both
+# 'backend' (a submodule bump changes exactly that path) and 'backend/**'. backend/ has no lockfile of its
+# own, so its install happens at the root; backend/api has its own lockfile and installs there.
 
 on:
   push:
@@ -53,3 +54,10 @@ jobs:
 
       - name: Unit tests
         run: npm --workspace backend test
+
+      - name: API Worker install
+        run: npm ci --prefix backend/api
+
+      - name: API Worker type check and tests
+        working-directory: backend/api
+        run: npm run check && npm test

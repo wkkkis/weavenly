@@ -54,10 +54,11 @@ under `v1/visa/`, and the weekly hiring report (`.github/workflows/hiring-report
 | Secret | Used by | What |
 |---|---|---|
 | `SUBMODULE_PAT` | every workflow | Fine-grained token with **Contents: read** on **all five** repos: `weavenly`, `weavenly-app`, `weavenly-extension`, `weavenly-frontend`, `weavenly-backend`. The root is public; the four submodules are private, and checkout fetches them with this token. |
-| `R2_ACCOUNT_ID` | release, publish, job index, visa data, hiring report | Cloudflare account ID (dashboard → R2 → right column) |
+| `R2_ACCOUNT_ID` | release, publish, job index (and its jobs API sync), visa data, hiring report | Cloudflare account ID (dashboard → R2 → right column) |
 | `R2_ACCESS_KEY_ID` / `R2_SECRET_ACCESS_KEY` | release, publish | the downloads bucket's R2 API token from §1.3 |
 | `R2_BUCKET` | release, publish | the downloads bucket's name |
 | `INDEX_R2_ACCESS_KEY_ID` / `INDEX_R2_SECRET_ACCESS_KEY` / `INDEX_R2_BUCKET` | job index, visa data, hiring report | the job index bucket and its own token |
+| `API_D1_TOKEN` / `API_D1_DATABASE_ID` | job index | optional until the jobs API is deployed: a Cloudflare API token with **D1 edit** and the id of the `weavenly-api` D1 database (`backend/api/README.md`); without them the job index run skips the API sync |
 | `VERCEL_DEPLOY_HOOK` | site refresh, hiring report | optional: a Vercel deploy hook URL for the site's `main` (Vercel → project → Settings → Git → Deploy Hooks); the daily `site-refresh.yml` posts to it so the `/h1b` pages rebuild, and `hiring-report.yml` after publishing a week, so its page is live for the posts |
 | `APPLE_ID` | release (macOS) | Apple ID email of the developer account |
 | `APPLE_APP_SPECIFIC_PASSWORD` | release (macOS) | app-specific password from appleid.apple.com |
