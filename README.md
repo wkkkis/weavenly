@@ -118,7 +118,7 @@ the extension make), the recruiter check (`/recruiter-check`, scam signs in an e
 - **Weekly hiring report**: every Monday counts the jobs the index first saw in the week before (on boards it already
   read), by area, US state and company, with the share at employers with H-1B filings, and publishes it with ready
   LinkedIn and Threads posts to `index.weavenly.app/v1/report/`. The site's `/hiring-report` pages show it.
-- **Jobs API and MCP server** (`backend/api/`, a Cloudflare Worker over D1, not deployed yet): free search over
+- **Jobs API and MCP server** (`backend/api/`, a Cloudflare Worker over D1): free search over
   the index, companies and H-1B data for people's AI agents and other services at `api.weavenly.app/v1` and
   `/mcp`, without a key, limited per address. The job index workflow syncs its database after each build.
 - **Magic-link sign-in** (Fastify + Postgres): kept for possible server features; the app doesn't use it.
