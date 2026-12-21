@@ -11,7 +11,7 @@ lockfile for all four) and the CI, and keeps the docs that span projects:
 ├── app/        → wkkkis/weavenly-app        Electron desktop app (the product)
 ├── extension/  → wkkkis/weavenly-extension  browser extension that fills application forms
 ├── frontend/   → wkkkis/weavenly-frontend   weavenly.app site (Astro)
-└── backend/    → wkkkis/weavenly-backend    public job index builder + magic-link sign-in API
+└── backend/    → wkkkis/weavenly-backend    public job index builder, jobs API + MCP, magic-link sign-in API
 ```
 
 What the product is and where it stands: [`docs/PRODUCT.md`](docs/PRODUCT.md).
@@ -105,12 +105,12 @@ the extension make), the recruiter check (`/recruiter-check`, scam signs in an e
 (`/hiring-report`, one page per week, built from the published report), downloads and the extension link. See
 [`frontend/README.md`](./frontend/README.md).
 
-### `backend/` — job index, H-1B data, hiring report and sign-in
+### `backend/` — job index, H-1B data, hiring report, jobs API and sign-in
 
 - **The public job index**: reads public ATS job lists (Greenhouse, Lever, Ashby, Workable,
   SmartRecruiters, Recruitee, Personio, Teamtailor, Breezy, Pinpoint, BambooHR, Rippling, Workday, iCIMS, Taleo,
   SuccessFactors, Jobvite, Oracle Cloud, Eightfold) for ~43,000 company boards every 4 hours and publishes compact static files to `index.weavenly.app/v1/`. No
-  descriptions, no personal data, no API.
+  descriptions, no personal data.
 - **H-1B and green card data**: once a month checks the U.S. Department of Labor's quarterly LCA and PERM
   disclosure files and, when there are new ones, publishes each employer's certified filings by occupation
   and state to `index.weavenly.app/v1/visa/`. The app shows them beside US jobs, and the extension's panel on a
@@ -118,6 +118,9 @@ the extension make), the recruiter check (`/recruiter-check`, scam signs in an e
 - **Weekly hiring report**: every Monday counts the jobs the index first saw in the week before (on boards it already
   read), by area, US state and company, with the share at employers with H-1B filings, and publishes it with ready
   LinkedIn and Threads posts to `index.weavenly.app/v1/report/`. The site's `/hiring-report` pages show it.
+- **Jobs API and MCP server** (`backend/api/`, a Cloudflare Worker over D1, not deployed yet): free search over
+  the index, companies and H-1B data for people's AI agents and other services at `api.weavenly.app/v1` and
+  `/mcp`, without a key, limited per address. The job index workflow syncs its database after each build.
 - **Magic-link sign-in** (Fastify + Postgres): kept for possible server features; the app doesn't use it.
 
 See [`backend/README.md`](./backend/README.md) and [`ARCHITECTURE-BACKEND.md`](./ARCHITECTURE-BACKEND.md).
@@ -129,9 +132,9 @@ See [`backend/README.md`](./backend/README.md) and [`ARCHITECTURE-BACKEND.md`](.
 | `app.yml` | PRs / pushes touching `app` | type-check (main + renderer), unit tests, build |
 | `extension.yml` | … `extension` | type-check, manifest ↔ `atsHosts` drift check, tests, build |
 | `frontend.yml` | … `frontend` | `astro check`, unit tests, build (Vercel deploys through its Git integration) |
-| `backend.yml` | … `backend` | type-check and unit tests |
+| `backend.yml` | … `backend` | type-check and unit tests, of the backend and of its API Worker (`backend/api`) |
 | `job-index-format.yml` | … `app`, `backend` or `frontend` | the copies of the job index format and its fixture, of the H-1B data format and of the hiring report format are identical |
-| `job-index.yml` | every 4 hours (+ by hand) | builds and publishes the job index; the first Monday run also finds new boards |
+| `job-index.yml` | every 4 hours (+ by hand) | builds and publishes the job index; the first Monday run also finds new boards; then syncs the jobs API's database (skipped without the `API_D1_TOKEN` and `API_D1_DATABASE_ID` secrets) |
 | `visa-data.yml` | the 3rd of each month (+ by hand) | builds and publishes the H-1B and green card data when the Department of Labor has newer files that cover at least as much; fails instead of publishing data that covers less than the published data (also when it can't read the published manifest); by hand it can also put an earlier file back (`restore`) |
 | `hiring-report.yml` | after the Monday job index runs (+ a Monday fallback, + by hand) | builds and publishes the week's hiring report and its posts, then asks Vercel to rebuild the site (needs no secrets of its own; the rebuild needs `VERCEL_DEPLOY_HOOK`) |
 | `site-refresh.yml` | daily (+ by hand) | asks Vercel to rebuild the site, so the `/h1b` pages carry fresh data and open jobs and `/hiring-report` the newest week (needs `VERCEL_DEPLOY_HOOK`) |

@@ -79,7 +79,7 @@ Five repos: the root `weavenly` and four submodules.
 | **`app/`** | The product — desktop app for macOS, Windows and Linux; also runs the local server the extension talks to. | Electron + React + Vite + TS |
 | **`extension/`** | Browser extension that fills application forms from your résumé, published in the Chrome Web Store. | MV3 + esbuild + TS |
 | **`frontend/`** | The site, weavenly.app, in English and Russian, with English H-1B sponsor pages built from the published data, English job pages by area, state and company built from the job index, a dated, sourced H-1B rules page and the weekly hiring report. | Astro, plain CSS |
-| **`backend/`** | The public job index builder (runs every 4 hours in GitHub Actions, publishes static files), the H-1B data builder (monthly), the weekly hiring report and a magic-link sign-in API the app doesn't use. | TS, Cloudflare R2; Fastify + Postgres |
+| **`backend/`** | The public job index builder (runs every 4 hours in GitHub Actions, publishes static files), the H-1B data builder (monthly), the weekly hiring report, a free jobs API and MCP server over the index for people's AI agents, and a magic-link sign-in API the app doesn't use. | TS, Cloudflare R2, Workers + D1; Fastify + Postgres |
 
 The desktop app and the extension talk over a **local** server (`127.0.0.1:9217`) — nothing routes through
 a cloud. The job index is the same files for everyone; what a person searches for never leaves their
@@ -112,6 +112,8 @@ it). The site's tokens are in [`../frontend/README.md`](../frontend/README.md), 
   has newer files that cover at least as much as the published data.
 - **Hiring report** — every Monday, the jobs the index first saw in the week before, published to
   `index.weavenly.app/v1/report/` with ready LinkedIn and Threads posts, and shown at `weavenly.app/hiring-report`.
+- **Jobs API and MCP** — written (`backend/api/`), not deployed yet: free, no key, limited per address, at
+  `api.weavenly.app`.
 - **Sign-in API** — exists in `backend/`; nothing in the app needs an account.
 
 Work happens on feature branches merged into `main`; designs and plans are dated documents in
