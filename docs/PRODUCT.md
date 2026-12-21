@@ -112,8 +112,8 @@ it). The site's tokens are in [`../frontend/README.md`](../frontend/README.md), 
   has newer files that cover at least as much as the published data.
 - **Hiring report** — every Monday, the jobs the index first saw in the week before, published to
   `index.weavenly.app/v1/report/` with ready LinkedIn and Threads posts, and shown at `weavenly.app/hiring-report`.
-- **Jobs API and MCP** — written (`backend/api/`), not deployed yet: free, no key, limited per address, at
-  `api.weavenly.app`.
+- **Jobs API and MCP** — live at `api.weavenly.app` since 2026-12-21 (`backend/api/`): free, no key, limited per
+  address. Its data comes from the job index workflow once the `API_D1_*` secrets are set.
 - **Sign-in API** — exists in `backend/`; nothing in the app needs an account.
 
 Work happens on feature branches merged into `main`; designs and plans are dated documents in
