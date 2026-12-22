@@ -114,8 +114,8 @@ it). The site's tokens are in [`../frontend/README.md`](../frontend/README.md), 
   `index.weavenly.app/v1/report/` with ready LinkedIn and Threads posts, and shown at `weavenly.app/hiring-report`.
 - **Jobs API and MCP** — live at `api.weavenly.app` since 2026-12-21 (`backend/api/`): free, no key, limited per
   address. Its data comes from the job index workflow after each build. People's agents reach it through the
-  remote MCP, the npm package `@weavenly/mcp` (0.1.0 since 2026-12-22) or the Claude Code plugin with four skills
-  (profile, find jobs, apply, résumé), all in the public repo `wkkkis/weavenly-agent`; `weavenly.app/agent.md`
+  remote MCP, the npm package `@weavenly/mcp` (0.2.0 since 2026-12-22) or the Claude Code plugin with five skills
+  (profile, find jobs, the market and companies, apply, résumé), all in the public repo `wkkkis/weavenly-agent`; `weavenly.app/agent.md`
   sets an agent up in one prompt and `weavenly.app/developers` describes the API.
 - **Sign-in API** — exists in `backend/`; nothing in the app needs an account.
 
