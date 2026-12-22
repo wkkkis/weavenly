@@ -102,7 +102,8 @@ page, the download page (`/download`, every file by system), the job pages (`/jo
 from the index with filters and "Open in Weavenly"), the Windows page, What's next after a download, the H-1B sponsor pages (`/h1b`, one per employer with 20+
 filings, built from the published data), H-1B rules now (`/h1b/rules`, dated and sourced), What Weavenly sends (`/what-we-send`, every request the app and
 the extension make), the recruiter check (`/recruiter-check`, scam signs in an email, in the browser), the weekly hiring report
-(`/hiring-report`, one page per week, built from the published report), downloads and the extension link. See
+(`/hiring-report`, one page per week, built from the published report), the page for AI agents and developers
+(`/developers`, the jobs API and MCP, limits and terms) with `/agent.md` (a copy of the agent repo's setup page), downloads and the extension link. See
 [`frontend/README.md`](./frontend/README.md).
 
 ### `backend/` — job index, H-1B data, hiring report, jobs API and sign-in
@@ -121,6 +122,8 @@ the extension make), the recruiter check (`/recruiter-check`, scam signs in an e
 - **Jobs API and MCP server** (`backend/api/`, a Cloudflare Worker over D1): free search over
   the index, companies and H-1B data for people's AI agents and other services at `api.weavenly.app/v1` and
   `/mcp`, without a key, limited per address. The job index workflow syncs its database after each build.
+  The skills that use it and the local `npx @weavenly/mcp` package live in a separate public repo,
+  [wkkkis/weavenly-agent](https://github.com/wkkkis/weavenly-agent) (not a submodule).
 - **Magic-link sign-in** (Fastify + Postgres): kept for possible server features; the app doesn't use it.
 
 See [`backend/README.md`](./backend/README.md) and [`ARCHITECTURE-BACKEND.md`](./ARCHITECTURE-BACKEND.md).
