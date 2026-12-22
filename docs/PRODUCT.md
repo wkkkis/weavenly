@@ -78,7 +78,7 @@ Five repos: the root `weavenly` and four submodules.
 |-----|------------|-------|
 | **`app/`** | The product — desktop app for macOS, Windows and Linux; also runs the local server the extension talks to. | Electron + React + Vite + TS |
 | **`extension/`** | Browser extension that fills application forms from your résumé, published in the Chrome Web Store. | MV3 + esbuild + TS |
-| **`frontend/`** | The site, weavenly.app, in English and Russian, with English H-1B sponsor pages built from the published data, English job pages by area, state and company built from the job index, a dated, sourced H-1B rules page and the weekly hiring report. | Astro, plain CSS |
+| **`frontend/`** | The site, weavenly.app, in English and Russian: a home page about what a person's AI agent can do with our data, the app on its own download page, English H-1B sponsor pages built from the published data, English job pages by area, state and company built from the job index, a dated, sourced H-1B rules page and the weekly hiring report. | Astro, plain CSS |
 | **`backend/`** | The public job index builder (runs every 4 hours in GitHub Actions, publishes static files), the H-1B data builder (monthly), the weekly hiring report, a free jobs API and MCP server over the index for people's AI agents, and a magic-link sign-in API the app doesn't use. | TS, Cloudflare R2, Workers + D1; Fastify + Postgres |
 
 The desktop app and the extension talk over a **local** server (`127.0.0.1:9217`) — nothing routes through
