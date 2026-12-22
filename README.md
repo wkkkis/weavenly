@@ -120,7 +120,8 @@ the extension make), the recruiter check (`/recruiter-check`, scam signs in an e
   read), by area, US state and company, with the share at employers with H-1B filings, and publishes it with ready
   LinkedIn and Threads posts to `index.weavenly.app/v1/report/`. The site's `/hiring-report` pages show it.
 - **Jobs API and MCP server** (`backend/api/`, a Cloudflare Worker over D1): free search over
-  the index, companies and H-1B data for people's AI agents and other services at `api.weavenly.app/v1` and
+  the index, companies and H-1B data, who is hiring now, what a company hires for and the weekly hiring report,
+  for people's AI agents and other services at `api.weavenly.app/v1` and
   `/mcp`, without a key, limited per address. The job index workflow syncs its database after each build.
   The skills that use it and the local `npx @weavenly/mcp` package live in a separate public repo,
   [wkkkis/weavenly-agent](https://github.com/wkkkis/weavenly-agent) (not a submodule).
