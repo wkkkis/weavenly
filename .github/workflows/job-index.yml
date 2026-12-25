@@ -2,7 +2,7 @@ name: Job index
 
 # Builds the public job index every 4 hours and publishes it to R2 (served at https://index.weavenly.app/v1/).
 # The first run on a Monday (UTC) is the weekly one: it also looks for new boards and checks cold and dead boards.
-# A run takes about 28 minutes; GitHub often starts a scheduled run hours late, and the next one follows it
+# A run takes about 28 minutes, and up to 10 more while it reads pay from job descriptions; GitHub often starts a scheduled run hours late, and the next one follows it
 # (one at a time, never cancelled). After publishing, it syncs the jobs API's D1 database with the new index
 # (backend api:sync; skipped until the API_D1_TOKEN and API_D1_DATABASE_ID secrets exist).
 
