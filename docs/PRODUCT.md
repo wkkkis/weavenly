@@ -24,10 +24,12 @@ calls, never pay a margin on tokens and never see your data. It's **free**, lice
   company's panel shows its filings for every role. The extension's panel shows the same line on a US job's page.
   Found has two filters: jobs posted in the last 2 days, and US jobs only from employers that filed for H-1B or
   a green card. The site's job pages (`weavenly.app/jobs`, `/companies`) list the index's open US jobs by area,
-  state and company, each list beside a panel with the job's details and its full description, read in the
-  visitor's browser from the company's job board (`?job=<key>`, never indexed); "Open in Weavenly"
+  state and company, each list beside a panel with the job's details, its pay when the
+  employer states it, and its description, read through our jobs API (`?job=<key>`, never indexed). The lists load more
+  jobs as you scroll and filter by words, place, area, level, work mode, pay, date and H-1B sponsors. Under them is the
+  box that connects your AI agent, with the app as the other way; "Open in the app"
   (`weavenly://job`) saves the job in the app and opens it, and with the extension each job shows the person's fit.
-  `weavenly.app/internships` searches the open US internships and entry-level jobs by words, state and area, in the
+  `weavenly.app/internships` searches the open US internships and entry-level jobs with the same filters, in the
   visitor's browser; a search keeps its address, so a career center can send students to it.
 - **People you know** — give the app the file of your connections that LinkedIn lets you download, and jobs
   show who you know at their company, in Jobs and in the extension's panel. "Draft a message" writes a short
