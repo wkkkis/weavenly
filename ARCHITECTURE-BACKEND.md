@@ -223,7 +223,7 @@ GitHub Actions, job-index.yml, после публикации индекса
 Cloudflare Worker, https://api.weavenly.app
   GET /v1/jobs, /v1/jobs/{id}, /v1/jobs/{id}/description, /v1/companies[/{id}], /v1/h1b/employers[/{id}], /v1/hiring, /v1/report[/{week}],
       /v1/meta  — JSON
-  /mcp — MCP (search_jobs, get_job, search_companies, get_company, h1b_sponsor, index_info, hiring_now,
+  /mcp — MCP (search_jobs, get_job, job_description, search_companies, get_company, h1b_sponsor, index_info, hiring_now,
       hiring_report)
     → /v1/hiring: компании по вакансиям, впервые увиденным за 1–30 дней; без компаний, которых индекс раньше
       не читал, а большие доски, где почти всё «новое» (краулер читает не больше 50 страниц), — отдельно
