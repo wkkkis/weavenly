@@ -2,7 +2,8 @@ name: Job index format
 
 # The builder (backend) and the app read the same index format. Their two copies of the format module and
 # of the sample fixture must stay identical, and so must the three copies of the H-1B data's format
-# (backend, app, site) and the two of the weekly hiring report's format (backend, site).
+# (backend, app, site), the two of the weekly hiring report's format (backend, site) and the two of the rule
+# that reads a job's level, internship or entry, from its title (backend, site).
 
 on:
   push:
@@ -26,3 +27,4 @@ jobs:
           cmp backend/src/visa/format.ts app/src/discovery/visa-format.ts
           cmp backend/src/visa/format.ts frontend/src/lib/visa-format.ts
           cmp backend/src/report/format.ts frontend/src/lib/report-format.ts
+          cmp backend/src/api-sync/level.ts frontend/src/lib/level.ts
