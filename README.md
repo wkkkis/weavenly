@@ -98,7 +98,7 @@ in the job's history; the person clicks Submit. See [`extension/README.md`](./ex
 ### `frontend/` — the site
 
 Astro, plain CSS, English and Russian, deployed on Vercel. Home (what your own AI agent can do with Weavenly: connect it with a prompt, Claude Code, Codex or MCP, six open jobs around the heading, the week's job market, the way to an application), What's new, Privacy, Terms, the job index
-page, the download page (`/download`, the app's story and every file by system), the job pages (`/jobs` by area and state, `/h1b-jobs` for H-1B sponsors' jobs, `/companies`, open US jobs
+page, the download page (`/download`, the app's story and every file by system), the job pages (`/jobs` by area and state, `/h1b-jobs` for H-1B sponsors' jobs, `/internships` to search internships and entry-level jobs, `/companies`, open US jobs
 from the index with filters and "Open in Weavenly"), the Windows page, What's next after a download, the H-1B sponsor pages (`/h1b`, one per employer with 20+
 filings, built from the published data), H-1B rules now (`/h1b/rules`, dated and sourced), What Weavenly sends (`/what-we-send`, every request the app and
 the extension make), the recruiter check (`/recruiter-check`, scam signs in an email, in the browser), the weekly hiring report
@@ -137,7 +137,7 @@ See [`backend/README.md`](./backend/README.md) and [`ARCHITECTURE-BACKEND.md`](.
 | `extension.yml` | … `extension` | type-check, manifest ↔ `atsHosts` drift check, tests, build |
 | `frontend.yml` | … `frontend` | `astro check`, unit tests, build (Vercel deploys through its Git integration) |
 | `backend.yml` | … `backend` | type-check and unit tests, of the backend and of its API Worker (`backend/api`) |
-| `job-index-format.yml` | … `app`, `backend` or `frontend` | the copies of the job index format and its fixture, of the H-1B data format and of the hiring report format are identical |
+| `job-index-format.yml` | … `app`, `backend` or `frontend` | the copies of the job index format and its fixture, of the H-1B data format, of the hiring report format and of the job level rule are identical |
 | `job-index.yml` | every 4 hours (+ by hand) | builds and publishes the job index; the first Monday run also finds new boards; then syncs the jobs API's database (skipped without the `API_D1_TOKEN` and `API_D1_DATABASE_ID` secrets) |
 | `visa-data.yml` | the 3rd of each month (+ by hand) | builds and publishes the H-1B and green card data when the Department of Labor has newer files that cover at least as much; fails instead of publishing data that covers less than the published data (also when it can't read the published manifest); by hand it can also put an earlier file back (`restore`) |
 | `hiring-report.yml` | after the Monday job index runs (+ a Monday fallback, + by hand) | builds and publishes the week's hiring report and its posts, then asks Vercel to rebuild the site (needs no secrets of its own; the rebuild needs `VERCEL_DEPLOY_HOOK`) |

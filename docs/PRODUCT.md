@@ -27,6 +27,8 @@ calls, never pay a margin on tokens and never see your data. It's **free**, lice
   state and company, each list beside a panel with the job's details and its full description, read in the
   visitor's browser from the company's job board (`?job=<key>`, never indexed); "Open in Weavenly"
   (`weavenly://job`) saves the job in the app and opens it, and with the extension each job shows the person's fit.
+  `weavenly.app/internships` searches the open US internships and entry-level jobs by words, state and area, in the
+  visitor's browser; a search keeps its address, so a career center can send students to it.
 - **People you know** — give the app the file of your connections that LinkedIn lets you download, and jobs
   show who you know at their company, in Jobs and in the extension's panel. "Draft a message" writes a short
   note about the team and a referral for you to copy. The list stays on your computer; the app never signs in
